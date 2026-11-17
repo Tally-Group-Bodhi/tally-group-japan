@@ -26,6 +26,11 @@ const entries: Entry[] = [
   },
   { path: "/news/press-releases", priority: 0.6, changeFrequency: "weekly" },
   {
+    path: "/news/press-releases/motohisa-yamaguchi-appointment",
+    priority: 0.5,
+    changeFrequency: "yearly",
+  },
+  {
     path: "/news/press-releases/skipping-stone-acquisition",
     priority: 0.5,
     changeFrequency: "yearly",

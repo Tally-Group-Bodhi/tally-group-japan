@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { existsSync } from "node:fs";
+import path from "node:path";
 import {
   PressReleasesList,
   type PressRelease,
@@ -10,7 +12,30 @@ export const metadata: Metadata = {
   alternates: { canonical: "/news/press-releases" },
 };
 
+const YAMAGUCHI_HEADER = "/corporate/Motohisa Yamaguchi PR Image JP.png";
+const yamaguchiHeaderExists = existsSync(
+  path.join(
+    process.cwd(),
+    "public/corporate/Motohisa Yamaguchi PR Image JP.png",
+  ),
+);
+
 const pressReleases: PressRelease[] = [
+  {
+    slug: "motohisa-yamaguchi-appointment",
+    date: "2026年6月1日",
+    dateISO: "2026-06-01",
+    title: "Tally Group 新カントリーセールスマネージャー就任のお知らせ",
+    excerpt:
+      "Tally Groupは、山口 元久がTally Group合同会社のカントリーセールスマネージャーに就任したことをお知らせいたします。日本市場における事業開発およびGo-to-Market戦略を統括します。",
+    href: "/news/press-releases/motohisa-yamaguchi-appointment",
+    ...(yamaguchiHeaderExists
+      ? {
+          image: YAMAGUCHI_HEADER,
+          imageAlt: "山口 元久のカントリーセールスマネージャー就任に関する発表",
+        }
+      : { tone: 2 as const }),
+  },
   {
     slug: "skipping-stone-acquisition",
     date: "2026年3月4日",

@@ -95,10 +95,45 @@ export default function JPSkippingStoneAcquisitionPage() {
             </p>
 
             <h2 className="text-[22px] font-semibold leading-[1.4] tracking-[-0.01em] text-navy m-0 mt-[40px] mb-[4px]">
+              Tally Groupについて
+            </h2>
+            <p className="text-[20px] leading-[1.7] text-fg1 m-0">
+              Tally
+              Groupは、エネルギー関連企業向けソフトウェアを提供するSaaSプロバイダーです。世界55社以上のお客様への導入実績を有しています。
+            </p>
+            <p className="text-[20px] leading-[1.7] text-fg1 m-0">
+              AIを活用したクラウド型プラットフォーム「Tally+」は、顧客獲得から契約管理、請求、顧客対応にいたるまでの業務プロセスを一元化し自動化することが可能です。また「Tally+」は、電力、ガス、太陽光発電、デマンドレスポンス、蓄電池、EV充電サービスなど幅広い事業領域に対応し、変化するエネルギー市場における事業者の競争力向上を支援します。
+            </p>
+
+            <h2 className="text-[22px] font-semibold leading-[1.4] tracking-[-0.01em] text-navy m-0 mt-[40px] mb-[4px]">
               スキッピングストーンについて
             </h2>
             <p className="text-[20px] leading-[1.7] text-fg1 m-0">
               スキッピングストーンは、エネルギー市場戦略コンサルティングおよび導入支援サービスを提供する、受賞歴を有するグローバルなコンサルティング会社です。エネルギー業界の経営経験を有するメンバーにより設立・運営され、業界全体にわたる深い専門性と豊富な実績を強みとしています。世界各地のお客様に対し、市場機会の創出や複雑な課題解決を支援しています。
+            </p>
+
+            <h2 className="text-[22px] font-semibold leading-[1.4] tracking-[-0.01em] text-navy m-0 mt-[40px] mb-[4px]">
+              メディアお問い合わせ先
+            </h2>
+            <p className="text-[20px] leading-[1.7] text-fg1 m-0">
+              Tally Group
+              <br />
+              <a
+                href="mailto:contact_jp@tally-group.com"
+                className="text-navy underline hover:text-turquoise transition-colors"
+              >
+                contact_jp@tally-group.com
+              </a>
+            </p>
+            <p className="text-[20px] leading-[1.7] text-fg1 m-0">
+              スキッピングストーン
+              <br />
+              <a
+                href="mailto:japan_info@skippingstone.com"
+                className="text-navy underline hover:text-turquoise transition-colors"
+              >
+                japan_info@skippingstone.com
+              </a>
             </p>
           </div>
 
