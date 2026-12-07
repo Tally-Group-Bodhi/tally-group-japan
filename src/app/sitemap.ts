@@ -31,6 +31,11 @@ const entries: Entry[] = [
     changeFrequency: "yearly",
   },
   {
+    path: "/news/press-releases/atsuyo-miller-appointment",
+    priority: 0.5,
+    changeFrequency: "yearly",
+  },
+  {
     path: "/news/press-releases/skipping-stone-acquisition",
     priority: 0.5,
     changeFrequency: "yearly",

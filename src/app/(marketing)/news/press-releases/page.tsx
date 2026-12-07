@@ -37,6 +37,17 @@ const pressReleases: PressRelease[] = [
       : { tone: 2 as const }),
   },
   {
+    slug: "atsuyo-miller-appointment",
+    date: "2026年3月4日",
+    dateISO: "2026-03-04",
+    title: "Tally Group 新マーケティングディレクター就任のお知らせ",
+    excerpt:
+      "Tally Groupは、ミラーあつよが日米両市場を統括するマーケティングディレクターに就任したことをお知らせいたします。Tally Groupのブランド認知向上、市場開拓、ならびに顧客との関係強化を推進します。",
+    href: "/news/press-releases/atsuyo-miller-appointment",
+    image: "/corporate/Atsuyo Miller PR Image JP.png",
+    imageAlt: "Tally Group 新マーケティングディレクター就任のお知らせ",
+  },
+  {
     slug: "skipping-stone-acquisition",
     date: "2026年3月4日",
     dateISO: "2026-03-04",
