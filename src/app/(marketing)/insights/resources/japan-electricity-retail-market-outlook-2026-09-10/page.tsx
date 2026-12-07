@@ -36,19 +36,17 @@ export default function JapanElectricityRetailMarketOutlookPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-navy pt-[120px] pb-[64px] lg:pt-[148px] lg:pb-[80px]">
-        <div
-          aria-hidden
-          className="absolute -right-[120px] -bottom-[160px] w-[480px] h-[480px] rounded-full pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(0,210,162,0.18), transparent 60%)",
-          }}
-        />
-        <div className="relative max-w-[900px] mx-auto px-8">
+      <section
+        className="relative overflow-hidden pt-[120px] pb-[48px] lg:pt-[160px] lg:pb-[64px] border-b border-stroke1"
+        style={{
+          background:
+            "radial-gradient(ellipse 900px 500px at 15% 0%, rgba(0,210,162,0.06), transparent 60%), linear-gradient(to bottom, #F9F9FB 0%, #FFFFFF 100%)",
+        }}
+      >
+        <div className="max-w-[1240px] mx-auto px-8">
           <MarketingLink
             href="/insights/resources"
-            className="inline-flex items-center gap-[6px] text-[13px] font-semibold text-white/75 hover:text-turquoise transition-colors"
+            className="inline-flex items-center gap-[6px] text-[13px] font-semibold text-navy hover:text-turquoise transition-colors"
           >
             <span
               className="material-symbols-outlined text-[18px]"
@@ -59,13 +57,13 @@ export default function JapanElectricityRetailMarketOutlookPage() {
             資料一覧へ
           </MarketingLink>
 
-          <h1 className="mt-[28px] text-[28px] sm:text-[36px] lg:text-[44px] font-semibold leading-[1.35] tracking-[-0.02em] text-white m-0">
+          <h1 className="mt-[28px] text-[32px] lg:text-[48px] font-light leading-[1.3] tracking-[-0.02em] text-navy max-w-[36ch] m-0">
             {TITLE}
           </h1>
-          <p className="mt-[18px] text-[22px] sm:text-[24px] font-semibold leading-[1.5] text-white/90 m-0">
+          <p className="mt-[16px] text-[20px] sm:text-[22px] font-semibold leading-[1.5] text-navy/85 m-0">
             {SUBTITLE}
           </p>
-          <div className="mt-[24px] text-[17px] sm:text-[19px] leading-[1.7] text-white/80">
+          <div className="mt-[20px] text-[17px] leading-[1.75] text-fg2">
             <p className="m-0">著者：ピーター・ウェイガンド</p>
             <p className="m-0">最高事業成長責任者</p>
           </div>
