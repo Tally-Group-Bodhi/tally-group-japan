@@ -60,7 +60,14 @@ function buildJPNavLinks(href: (path: string) => string): NavLink[] {
         { href: href("/technology/security"), label: "セキュリティ" },
       ],
     },
-    { href: href("/insights/resources"), label: "インサイト" },
+    {
+      label: "インサイト",
+      hasMenu: true,
+      children: [
+        { href: href("/insights/resources"), label: "資料" },
+        { href: href("/insights/column"), label: "コラム" },
+      ],
+    },
     {
       label: "ニュース",
       hasMenu: true,
@@ -88,6 +95,22 @@ function navLinkClassName(isActive: boolean) {
   return `text-[15px] font-normal leading-none inline-flex items-center gap-[3px] transition-colors ${
     isActive ? "text-turquoise" : "text-[#2A2E3A] hover:text-navy"
   }`;
+}
+
+function isNavLinkActive(link: NavLink, pathname: string) {
+  const childHrefs = [
+    ...(link.children?.map((child) => child.href) ?? []),
+    ...(link.childSections?.flatMap((section) =>
+      section.items.map((item) => item.href),
+    ) ?? []),
+  ];
+
+  if (childHrefs.some((href) => pathname === href || pathname.startsWith(`${href}/`))) {
+    return true;
+  }
+
+  if (!link.href) return false;
+  return pathname === link.href || pathname.startsWith(`${link.href}/`);
 }
 
 export function Header() {
@@ -149,7 +172,7 @@ export function Header() {
           <nav ref={navRef} className="hidden lg:flex items-center gap-6 ml-8">
             {navLinks.map((link) => {
               const isOpen = openMenu === link.label;
-              const isActive = Boolean(link.href && pathname === link.href);
+              const isActive = isNavLinkActive(link, pathname);
 
               if (link.children || link.childSections) {
                 const triggerClass = `${navLinkClassName(isActive)} py-[18px]`;
@@ -293,7 +316,7 @@ export function Header() {
           >
             <div className="flex flex-col">
               {navLinks.map((link) => {
-                const isActive = Boolean(link.href && pathname === link.href);
+                const isActive = isNavLinkActive(link, pathname);
                 const hasSubnav = Boolean(link.children?.length || link.childSections?.length);
 
                 if (hasSubnav) {

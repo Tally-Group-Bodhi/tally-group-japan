@@ -24,6 +24,12 @@ const entries: Entry[] = [
     priority: 0.6,
     changeFrequency: "monthly",
   },
+  { path: "/insights/column", priority: 0.7, changeFrequency: "weekly" },
+  {
+    path: "/insights/column/back-office-system-selection-mistakes",
+    priority: 0.5,
+    changeFrequency: "monthly",
+  },
   { path: "/news/press-releases", priority: 0.6, changeFrequency: "weekly" },
   {
     path: "/news/press-releases/motohisa-yamaguchi-appointment",
