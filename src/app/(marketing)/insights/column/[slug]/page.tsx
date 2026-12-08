@@ -46,7 +46,7 @@ export default async function JPColumnArticlePage({ params }: PageProps) {
         <div className="pt-[112px] lg:pt-[140px] pb-[12px] lg:pb-[16px]">
           <div className="max-w-[1240px] mx-auto px-8">
             <MarketingLink
-              href="/insights/resources?type=column"
+              href="/insights/resources"
               className="inline-flex items-center gap-[6px] text-[13px] font-semibold text-navy hover:text-turquoise transition-colors"
             >
               <span
