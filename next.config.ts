@@ -9,6 +9,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/insights/column",
+        destination: "/insights/resources?type=column",
+        permanent: false,
+      },
+      {
         source: "/insights/case-studies",
         destination: "/insights/resources",
         permanent: true,

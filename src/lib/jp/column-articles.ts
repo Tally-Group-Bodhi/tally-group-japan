@@ -9,14 +9,15 @@ export type ColumnArticle = {
   /** Optional display date, e.g. 2026年12月8日 */
   date?: string;
   dateISO?: string;
+  /** Card / meta description */
   excerpt: string;
   author: string;
   authorRole: string;
   /** Short explainer shown under the author line */
   lede?: string;
+  seriesLabel?: string;
   intro: string[];
-  /** Key messages — rendered as numbered cards */
-  keyMessagesHeading?: string;
+  /** Key messages — rendered as callout cards */
   keyMessages: ColumnMistake[];
   outro: string[];
 };
@@ -26,10 +27,11 @@ export const columnArticles: ColumnArticle[] = [
     slug: "back-office-system-selection-mistakes",
     title: "バックオフィスシステム選定で後悔しないために避けたい3つの落とし穴",
     excerpt:
-      "成長過程にある企業が、現行のバックオフィスシステムでは今後の事業拡大に対応しきれないと感じるのは珍しいことではない。",
+      "バックオフィスシステム選定において企業が見落としがちなポイントと、将来を見据えた評価の進め方を解説します。",
     author: "ピーター・ウェイガンド",
     authorRole: "Tally Group最高事業成長責任者兼スキッピングストーンCEO",
-    lede: "業界30年以上の経験を有するスキッピングストーンCEOのピーター・ウェイガンドによるエネルギー時事コラムです。",
+    seriesLabel: "Peter's Insight",
+    lede: "業界30年以上の経験を有するTally Group最高事業成長責任者兼スキッピングストーンCEOのピーター・ウェイガンドによるエネルギー業界向けインサイトシリーズです。",
     intro: [
       "成長過程にある企業が、現行のバックオフィスシステムでは今後の事業拡大に対応しきれないと感じるのは珍しいことではない。その結果、より優れたソリューションへの移行を検討するか、変化する要件に対応できるよう現行ベンダーにアップグレードを迫るかという選択に直面する。",
       "ソフトウェアベンダーは、変化する市場環境に合わせて次世代ソフトウェアの開発に投資するよりも、既存システムのパッチ修正に注力しがちだ。本来であれば次期リリースに盛り込まれるべき機能強化であっても、ベンダーが顧客に追加費用を負担させ、有償アップグレードとして提供するのは典型的な手法だ。",

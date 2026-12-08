@@ -24,18 +24,29 @@ export type Webinar = {
   description: string;
 };
 
-export type Resource = Whitepaper | Webinar;
+export type Column = {
+  kind: "column";
+  seriesLabel: string;
+  title: string;
+  description: string;
+  href: string;
+};
 
-type KindFilter = "" | "whitepaper" | "webinar";
+export type Resource = Whitepaper | Webinar | Column;
+
+type KindFilter = "" | "whitepaper" | "column" | "webinar";
 
 const KIND_OPTIONS: { value: KindFilter; label: string }[] = [
   { value: "", label: "すべて" },
   { value: "whitepaper", label: "ホワイトペーパー" },
+  { value: "column", label: "コラム" },
   { value: "webinar", label: "動画・ウェビナー" },
 ];
 
 function kindFromParam(value: string | null): KindFilter {
-  if (value === "whitepaper" || value === "webinar") return value;
+  if (value === "whitepaper" || value === "column" || value === "webinar") {
+    return value;
+  }
   return "";
 }
 
@@ -47,6 +58,12 @@ const fadeUp = {
     transition: { duration: 0.45, delay: i * 0.06, ease: "easeOut" as const },
   }),
 };
+
+function resourceKey(resource: Resource) {
+  if (resource.kind === "webinar") return `webinar-${resource.videoId}`;
+  if (resource.kind === "column") return `column-${resource.href}`;
+  return `whitepaper-${resource.title}`;
+}
 
 export function ResourcesGrid({ resources }: { resources: Resource[] }) {
   const router = useRouter();
@@ -142,11 +159,7 @@ export function ResourcesGrid({ resources }: { resources: Resource[] }) {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[24px]">
               {filtered.map((resource, i) => (
                 <motion.div
-                  key={
-                    resource.kind === "webinar"
-                      ? `webinar-${resource.videoId}`
-                      : `whitepaper-${resource.title}`
-                  }
+                  key={resourceKey(resource)}
                   custom={i}
                   initial="hidden"
                   whileInView="visible"
@@ -168,7 +181,9 @@ function ResourceCard({ resource }: { resource: Resource }) {
   if (resource.kind === "webinar") {
     return <WebinarCard resource={resource} />;
   }
-
+  if (resource.kind === "column") {
+    return <ColumnCard resource={resource} />;
+  }
   return <WhitepaperCard resource={resource} />;
 }
 
@@ -209,6 +224,37 @@ function WhitepaperCard({ resource }: { resource: Whitepaper }) {
           >
             資料を請求する
           </MarketingLink>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function ColumnCard({ resource }: { resource: Column }) {
+  return (
+    <article className="group relative h-full bg-white border border-stroke1 rounded-2xl overflow-hidden flex flex-col transition-all hover:border-navy/30 hover:shadow-[0_12px_36px_rgba(44,54,93,0.10)]">
+      <MarketingLink
+        href={resource.href}
+        aria-label={`${resource.title}を読む`}
+        className="absolute inset-0 z-10 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-turquoise focus-visible:ring-offset-2"
+      >
+        <span className="sr-only">続きを読む</span>
+      </MarketingLink>
+
+      <div className="p-[28px] sm:p-[32px] flex flex-col flex-1">
+        <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-fg2 m-0">
+          {resource.seriesLabel}
+        </p>
+        <h3 className="mt-[8px] text-[20px] sm:text-[22px] font-semibold leading-[1.45] tracking-[-0.01em] text-navy m-0">
+          {resource.title}
+        </h3>
+        <p className="mt-[16px] text-[14px] sm:text-[15px] leading-[1.8] text-fg2 m-0 flex-1">
+          {resource.description}
+        </p>
+        <div className="mt-auto pt-[28px]">
+          <span className="inline-flex items-center text-[14px] font-semibold text-navy border-b border-turquoise pb-[2px] group-hover:text-turquoise transition-colors">
+            続きを読む
+          </span>
         </div>
       </div>
     </article>

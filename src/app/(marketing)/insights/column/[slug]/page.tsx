@@ -35,18 +35,18 @@ export default async function JPColumnArticlePage({ params }: PageProps) {
 
   return (
     <>
-      {/* Hero */}
+      {/* Hero — left-aligned, matching other resources pages */}
       <div
         className="relative overflow-hidden border-b border-stroke1"
         style={{
           background:
-            "radial-gradient(ellipse 900px 600px at 50% 0%, rgba(0,210,162,0.07), transparent 60%), linear-gradient(to bottom, #F9F9FB 0%, #FFFFFF 100%)",
+            "radial-gradient(ellipse 900px 600px at 15% 0%, rgba(0,210,162,0.06), transparent 60%), linear-gradient(to bottom, #F9F9FB 0%, #FFFFFF 100%)",
         }}
       >
         <div className="pt-[112px] lg:pt-[140px] pb-[12px] lg:pb-[16px]">
           <div className="max-w-[1240px] mx-auto px-8">
             <MarketingLink
-              href="/insights/column"
+              href="/insights/resources?type=column"
               className="inline-flex items-center gap-[6px] text-[13px] font-semibold text-navy hover:text-turquoise transition-colors"
             >
               <span
@@ -55,15 +55,15 @@ export default async function JPColumnArticlePage({ params }: PageProps) {
               >
                 arrow_back
               </span>
-              コラム一覧へ
+              資料一覧へ
             </MarketingLink>
           </div>
         </div>
 
-        <section className="relative pt-[24px] pb-[56px] lg:pt-[32px] lg:pb-[72px]">
-          <div className="max-w-[960px] mx-auto px-8 text-center">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-fg2 m-0">
-              Peter&apos;s Insight
+        <section className="relative pt-[24px] pb-[48px] lg:pt-[32px] lg:pb-[64px]">
+          <div className="max-w-[1240px] mx-auto px-8">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-fg2 m-0">
+              {article.seriesLabel ?? "Peter's Insight"}
               {article.date && article.dateISO ? (
                 <>
                   <span className="mx-[8px] text-stroke1" aria-hidden>
@@ -73,10 +73,10 @@ export default async function JPColumnArticlePage({ params }: PageProps) {
                 </>
               ) : null}
             </p>
-            <h1 className="mt-[16px] text-[28px] sm:text-[34px] lg:text-[44px] font-light leading-[1.4] tracking-[-0.02em] text-navy m-0">
+            <h1 className="mt-[16px] text-[32px] lg:text-[48px] font-light leading-[1.3] tracking-[-0.02em] text-navy max-w-[36ch] m-0">
               {article.title}
             </h1>
-            <div className="mt-[28px] text-[16px] leading-[1.7] text-fg2">
+            <div className="mt-[20px] text-[17px] leading-[1.75] text-fg2">
               <p className="m-0">
                 <span className="text-fg2/70">著者：</span>
                 <span className="font-semibold text-navy">
@@ -86,7 +86,7 @@ export default async function JPColumnArticlePage({ params }: PageProps) {
               <p className="m-0">{article.authorRole}</p>
             </div>
             {article.lede ? (
-              <p className="mt-[24px] mx-auto max-w-[44ch] text-[14px] leading-[1.8] text-fg2 m-0">
+              <p className="mt-[20px] max-w-[60ch] text-[15px] leading-[1.8] text-fg2 m-0">
                 {article.lede}
               </p>
             ) : null}
@@ -108,12 +108,12 @@ export default async function JPColumnArticlePage({ params }: PageProps) {
             ))}
           </div>
 
-          {/* Key messages: numbered cards */}
-          <ol
+          {/* Key messages — callout cards without numbers */}
+          <ul
             className="list-none m-0 p-0 mt-[48px] flex flex-col gap-[20px]"
             aria-label="3つの落とし穴"
           >
-            {article.keyMessages.map((item, index) => (
+            {article.keyMessages.map((item) => (
               <li
                 key={item.title}
                 className="relative bg-white border border-stroke1 rounded-2xl overflow-hidden shadow-[0_4px_20px_rgba(44,54,93,0.06)]"
@@ -122,26 +122,17 @@ export default async function JPColumnArticlePage({ params }: PageProps) {
                   aria-hidden
                   className="absolute left-0 top-0 bottom-0 w-[4px] bg-turquoise"
                 />
-                <div className="flex gap-[18px] sm:gap-[24px] p-[24px] sm:p-[32px] pl-[28px] sm:pl-[36px]">
-                  <span
-                    aria-hidden
-                    className="shrink-0 grid place-items-center w-[44px] h-[44px] sm:w-[52px] sm:h-[52px] rounded-full bg-navy text-white text-[18px] sm:text-[22px] font-semibold"
-                  >
-                    {index + 1}
-                  </span>
-                  <div className="min-w-0">
-                    <h2 className="text-[19px] sm:text-[22px] font-semibold leading-[1.5] tracking-[-0.01em] text-navy m-0">
-                      <span className="sr-only">{index + 1}. </span>
-                      {item.title}
-                    </h2>
-                    <p className="mt-[12px] text-[16px] sm:text-[17px] leading-[1.85] text-fg1 m-0">
-                      {item.body}
-                    </p>
-                  </div>
+                <div className="p-[24px] sm:p-[32px] pl-[28px] sm:pl-[36px]">
+                  <h2 className="text-[19px] sm:text-[22px] font-semibold leading-[1.5] tracking-[-0.01em] text-navy m-0">
+                    {item.title}
+                  </h2>
+                  <p className="mt-[12px] text-[16px] sm:text-[17px] leading-[1.85] text-fg1 m-0">
+                    {item.body}
+                  </p>
                 </div>
               </li>
             ))}
-          </ol>
+          </ul>
 
           <div className="mt-[48px] flex flex-col gap-[24px]">
             {article.outro.map((paragraph, index) => (

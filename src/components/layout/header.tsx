@@ -60,14 +60,7 @@ function buildJPNavLinks(href: (path: string) => string): NavLink[] {
         { href: href("/technology/security"), label: "セキュリティ" },
       ],
     },
-    {
-      label: "インサイト",
-      hasMenu: true,
-      children: [
-        { href: href("/insights/resources"), label: "資料" },
-        { href: href("/insights/column"), label: "コラム" },
-      ],
-    },
+    { href: href("/insights/resources"), label: "インサイト" },
     {
       label: "ニュース",
       hasMenu: true,

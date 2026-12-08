@@ -25,10 +25,7 @@ function buildJPColumns(href: (path: string) => string): FooterColumn[] {
     },
     {
       title: "インサイト",
-      links: [
-        { label: "資料", href: href("/insights/resources") },
-        { label: "コラム", href: href("/insights/column") },
-      ],
+      links: [{ label: "資料", href: href("/insights/resources") }],
     },
     {
       title: "ニュース",

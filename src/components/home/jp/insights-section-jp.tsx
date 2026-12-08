@@ -73,7 +73,7 @@ export function InsightsSectionJP() {
             </h2>
           </div>
           <Link
-            href="/insights/column"
+            href="/insights/resources?type=column"
             className="inline-flex items-center gap-[6px] font-semibold text-[15px] text-navy hover:text-turquoise transition-colors shrink-0"
           >
             記事一覧を見る{" "}

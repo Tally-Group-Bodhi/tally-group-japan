@@ -4,6 +4,7 @@ import {
   ResourcesGrid,
   type Resource,
 } from "@/components/jp/insights/resources-grid";
+import { columnArticles } from "@/lib/jp/column-articles";
 
 export const metadata: Metadata = {
   title: "資料",
@@ -11,6 +12,14 @@ export const metadata: Metadata = {
     "エネルギー業界の最新動向やソリューション理解に役立つ、コラムや動画コンテンツをご紹介しています。",
   alternates: { canonical: "/insights/resources" },
 };
+
+const columnResources: Resource[] = columnArticles.map((article) => ({
+  kind: "column" as const,
+  seriesLabel: article.seriesLabel ?? "Peter's Insight",
+  title: article.title,
+  description: article.excerpt,
+  href: `/insights/column/${article.slug}`,
+}));
 
 const resources: Resource[] = [
   {
@@ -23,6 +32,7 @@ const resources: Resource[] = [
     requestHref:
       "/insights/resources/japan-electricity-retail-market-outlook-2026-09-10#request-form",
   },
+  ...columnResources,
   {
     kind: "webinar",
     videoId: "1fTWH0KWaxU",
