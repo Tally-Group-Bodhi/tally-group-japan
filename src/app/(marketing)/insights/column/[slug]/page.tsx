@@ -58,7 +58,7 @@ export default async function JPColumnArticlePage({ params }: PageProps) {
           </MarketingLink>
 
           <p className="mt-[28px] text-[12px] font-semibold uppercase tracking-[0.08em] text-fg2 m-0">
-            {article.seriesLabel ?? "Peter's Insight"}
+            {article.seriesLabel ?? "Peter's Viewpoint"}
             {article.date && article.dateISO ? (
               <>
                 <span className="mx-[8px] text-stroke1" aria-hidden>

@@ -199,7 +199,10 @@ function WhitepaperCard({ resource }: { resource: Whitepaper }) {
       </MarketingLink>
 
       <div className="p-[28px] sm:p-[32px] flex flex-col flex-1">
-        <h3 className="text-[20px] sm:text-[22px] font-semibold leading-[1.45] tracking-[-0.01em] text-navy m-0">
+        <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-fg2 m-0">
+          ホワイトペーパー
+        </p>
+        <h3 className="mt-[8px] text-[20px] sm:text-[22px] font-semibold leading-[1.45] tracking-[-0.01em] text-navy m-0">
           {resource.title}
         </h3>
 

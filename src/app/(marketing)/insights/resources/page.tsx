@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 const columnResources: Resource[] = columnArticles.map((article) => ({
   kind: "column" as const,
-  seriesLabel: article.seriesLabel ?? "Peter's Insight",
+  seriesLabel: article.seriesLabel ?? "Peter's Viewpoint",
   title: article.title,
   description: article.excerpt,
   href: `/insights/column/${article.slug}`,
