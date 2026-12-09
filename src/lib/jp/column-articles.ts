@@ -13,9 +13,9 @@ export type ColumnArticle = {
   excerpt: string;
   author: string;
   authorRole: string;
-  /** Short explainer shown under the author line */
-  lede?: string;
   seriesLabel?: string;
+  /** Series explainer shown between body and related CTAs */
+  seriesNote?: string;
   intro: string[];
   /** Key messages — rendered as callout cards */
   keyMessages: ColumnMistake[];
@@ -29,9 +29,10 @@ export const columnArticles: ColumnArticle[] = [
     excerpt:
       "バックオフィスシステム選定において企業が陥りやすい傾向と、将来を見据えたシステム評価の視点を解説します。",
     author: "ピーター・ウェイガンド",
-    authorRole: "Tally Group最高事業成長責任者兼スキッピングストーンCEO",
+    authorRole: "Tally Group 最高事業責任者 兼 スキッピングストーンCEO",
     seriesLabel: "Peter's Viewpoint",
-    lede: "業界30年以上の経験を有するTally Group最高事業成長責任者兼スキッピングストーンCEOのピーター・ウェイガンドによるエネルギー業界向けインサイトシリーズです。",
+    seriesNote:
+      "本シリーズは、業界30年以上の経験を有するTally Group最高事業成長責任者 兼 スキッピングストーンCEOのピーター・ウェイガンドによるエネルギー時事コラムです。",
     intro: [
       "成長過程にある企業が、現行のバックオフィスシステムでは今後の事業拡大に対応しきれないと感じるのは珍しいことではない。その結果、より優れたソリューションへの移行を検討するか、変化する要件に対応できるよう現行ベンダーにアップグレードを迫るかという選択に直面する。",
       "ソフトウェアベンダーは、変化する市場環境に合わせて次世代ソフトウェアの開発に投資するよりも、既存システムのパッチ修正に注力しがちだ。本来であれば次期リリースに盛り込まれるべき機能強化であっても、ベンダーが顧客に追加費用を負担させ、有償アップグレードとして提供するのは典型的な手法だ。",
@@ -48,7 +49,7 @@ export const columnArticles: ColumnArticle[] = [
       },
       {
         title: "ベンダーの提示価格のみでコストを評価すること",
-        body: "ライセンス料と初期導入費用だけを比べて一番安いものを選ぶのは、最も安易な決め方だ。より適切な方法は、上記の「2」で挙げた要件に基づく主要機能について、期待されるコスト削減効果やメリットと照らし合わせながら、スコアカードを用いて評価することである。総合的に優れたソリューションを擁し、他社より高いスコアを獲得したベンダーであれば、初期費用以上の価値があり、安価なソリューションよりも結果として自社に大きく貢献するはずだ。",
+        body: "ライセンス料と初期導入費用だけを比べて一番安いものを選ぶのは、最も安易な決め方だ。より適切な方法は、上記で挙げた要件に基づく主要機能について、期待されるコスト削減効果やメリットと照らし合わせながら、スコアカードを用いて評価することである。総合的に優れたソリューションを擁し、他社より高いスコアを獲得したベンダーであれば、初期費用以上の価値があり、安価なソリューションよりも結果として自社に大きく貢献するはずだ。",
       },
     ],
     outro: [
