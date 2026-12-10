@@ -2,10 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MarketingLink } from "@/components/marketing/marketing-link";
 import {
-  jpCtaPrimaryOnDarkClass,
-  jpCtaSecondaryOnLightClass,
-} from "@/components/jp/cta-button-classes";
-import {
   columnArticles,
   getColumnArticle,
 } from "@/lib/jp/column-articles";
@@ -159,13 +155,13 @@ export default async function JPColumnArticlePage({ params }: PageProps) {
             <div className="mt-[28px] flex flex-wrap gap-3">
               <MarketingLink
                 href="/insights/resources?type=whitepaper"
-                className={jpCtaPrimaryOnDarkClass}
+                className="inline-flex items-center px-6 py-[12px] rounded-full text-sm font-medium leading-none bg-white text-fg2 border border-stroke1 hover:border-navy/40 hover:text-navy transition-all"
               >
                 ホワイトペーパー
               </MarketingLink>
               <MarketingLink
                 href="/insights/resources?type=webinar"
-                className={`${jpCtaSecondaryOnLightClass} bg-white`}
+                className="inline-flex items-center px-6 py-[12px] rounded-full text-sm font-medium leading-none bg-white text-fg2 border border-stroke1 hover:border-navy/40 hover:text-navy transition-all"
               >
                 動画・ウェビナー
               </MarketingLink>
