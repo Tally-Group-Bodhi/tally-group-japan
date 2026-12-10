@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MarketingLink } from "@/components/marketing/marketing-link";
 import {
+  jpCtaPrimaryOnDarkClass,
+  jpCtaSecondaryOnLightClass,
+} from "@/components/jp/cta-button-classes";
+import {
   columnArticles,
   getColumnArticle,
 } from "@/lib/jp/column-articles";
@@ -85,7 +89,7 @@ export default async function JPColumnArticlePage({ params }: PageProps) {
         <div className="max-w-[1240px] mx-auto px-8">
           <div className="max-w-[760px] space-y-[48px]">
             <section aria-label="導入">
-              <div className="space-y-[18px] text-[16px] sm:text-[17px] leading-[1.85] text-fg1">
+              <div className="space-y-[18px] text-[16px] sm:text-[17px] leading-[1.85] text-fg2">
                 {article.intro.map((paragraph, index) => (
                   <p key={`intro-${index}`} className="m-0">
                     {paragraph}
@@ -103,7 +107,7 @@ export default async function JPColumnArticlePage({ params }: PageProps) {
                   <h2 className="text-[22px] sm:text-[24px] font-semibold text-navy m-0">
                     {item.title}
                   </h2>
-                  <p className="mt-[16px] text-[16px] sm:text-[17px] leading-[1.85] text-fg1 m-0">
+                  <p className="mt-[16px] text-[16px] sm:text-[17px] leading-[1.85] text-fg2 m-0">
                     {item.body}
                   </p>
                 </div>
@@ -111,7 +115,7 @@ export default async function JPColumnArticlePage({ params }: PageProps) {
             </section>
 
             <section aria-label="結び">
-              <div className="space-y-[18px] text-[16px] sm:text-[17px] leading-[1.85] text-fg1">
+              <div className="space-y-[18px] text-[16px] sm:text-[17px] leading-[1.85] text-fg2">
                 {article.outro.map((paragraph, index) => (
                   <p key={`outro-${index}`} className="m-0">
                     {paragraph}
@@ -121,8 +125,11 @@ export default async function JPColumnArticlePage({ params }: PageProps) {
             </section>
 
             {article.seriesNote ? (
-              <section aria-label="シリーズについて">
-                <p className="text-[16px] sm:text-[17px] leading-[1.85] text-fg1 m-0">
+              <section
+                aria-label="シリーズについて"
+                className="border border-stroke1 rounded-2xl bg-bg2 px-[24px] py-[28px] sm:px-[28px] sm:py-[32px]"
+              >
+                <p className="text-[16px] sm:text-[17px] leading-[1.85] text-fg2 m-0">
                   {article.seriesNote}
                 </p>
               </section>
@@ -149,16 +156,16 @@ export default async function JPColumnArticlePage({ params }: PageProps) {
               Groupは、電力小売事業者の皆様に向けて、業界動向や市場環境、事業運営に役立つコンテンツを発信しています。
             </p>
 
-            <div className="mt-[24px] flex flex-wrap gap-[8px]">
+            <div className="mt-[28px] flex flex-wrap gap-3">
               <MarketingLink
                 href="/insights/resources?type=whitepaper"
-                className="inline-flex items-center px-[14px] py-[8px] rounded-full text-[13px] font-medium leading-none bg-white text-fg2 border border-stroke1 hover:border-navy/40 hover:text-navy transition-all"
+                className={jpCtaPrimaryOnDarkClass}
               >
                 ホワイトペーパー
               </MarketingLink>
               <MarketingLink
                 href="/insights/resources?type=webinar"
-                className="inline-flex items-center px-[14px] py-[8px] rounded-full text-[13px] font-medium leading-none bg-white text-fg2 border border-stroke1 hover:border-navy/40 hover:text-navy transition-all"
+                className={`${jpCtaSecondaryOnLightClass} bg-white`}
               >
                 動画・ウェビナー
               </MarketingLink>
