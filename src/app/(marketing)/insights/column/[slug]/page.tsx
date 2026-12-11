@@ -149,7 +149,7 @@ export default async function JPColumnArticlePage({ params }: PageProps) {
             </h2>
             <p className="mt-[16px] text-[16px] sm:text-[17px] leading-[1.85] text-fg2 m-0">
               Tally
-              Groupは、電力小売事業者の皆様に向けて、業界動向や市場環境、事業運営に役立つコンテンツを発信しています。
+              Groupは電力小売事業者の皆様に向けて、業界動向や市場環境、事業運営に役立つコンテンツを発信しています。
             </p>
 
             <div className="mt-[28px] flex flex-wrap gap-3">
