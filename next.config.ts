@@ -14,16 +14,6 @@ const nextConfig: NextConfig = {
         permanent: false,
       },
       {
-        source: "/insights/case-studies",
-        destination: "/insights/resources",
-        permanent: true,
-      },
-      {
-        source: "/insights/case-studies/:path*",
-        destination: "/insights/resources",
-        permanent: true,
-      },
-      {
         source: "/insights/resources/japan-electricity-retail-market-outlook",
         destination:
           "/insights/resources/japan-electricity-retail-market-outlook-2026-09-10",
