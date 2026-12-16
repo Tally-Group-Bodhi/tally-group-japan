@@ -5,7 +5,7 @@ import { caseStudies } from "@/lib/jp/case-studies";
 export const metadata: Metadata = {
   title: "ケーススタディ",
   description:
-    "海外のエネルギー小売事業者における Tally+ の導入事例をご紹介します。",
+    "エネルギー事業者の業務改革と事業成長を実現した、導入事例をご紹介します。",
   alternates: { canonical: "/insights/case-studies" },
 };
 
@@ -24,8 +24,7 @@ export default function JPCaseStudiesPage() {
             ケーススタディ
           </h1>
           <p className="mt-[20px] text-[17px] leading-[1.75] text-fg2 max-w-[60ch] m-0">
-            海外のエネルギー小売事業者における Tally+
-            の導入事例をご紹介します。
+            エネルギー事業者の業務改革と事業成長を実現した、導入事例をご紹介します。
           </p>
         </div>
       </section>
